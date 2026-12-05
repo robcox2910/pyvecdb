@@ -37,11 +37,16 @@ Filtering lets you narrow search results by metadata values. It's like adding ch
 
 ### Simple Equality
 
+The examples below search the `store` from above. `my_vector` is the song you want to match:
+
 ```python
 from pyvecdb import knn_search
 
+my_vector = [0.85, 0.2, 0.75]
+
 # Only find rock songs
 results = knn_search(store, query=my_vector, k=5, metadata_filter={"genre": "rock"})
+print([record.record_id for record, _score in results])  # ['song-42']
 ```
 
 ### Comparison Operators
@@ -101,7 +106,7 @@ results = knn_search(
 
 ## Metadata Types
 
-Metadata values can be:
+Metadata values should be:
 - **Strings**: `"rock"`, `"Imagine Dragons"`
 - **Integers**: `2017`, `168`
 - **Floats**: `4.5`, `0.95`

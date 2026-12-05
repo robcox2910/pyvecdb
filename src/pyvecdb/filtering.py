@@ -10,9 +10,9 @@ based on these fields.
 Supported filter operators:
 
 - **$eq** (equals): ``{"genre": "rock"}`` -- exact match (plain values are shorthand for $eq)
-- **ne** (not equals): ``{"genre": {"$ne": "country"}}``
-- **gt / gte / lt / lte**: ``{"year": {"$gt": 2020}}`` -- comparisons
-- **in**: ``{"genre": {"$in": ["rock", "pop"]}}`` -- match any in list
+- **$ne** (not equals): ``{"genre": {"$ne": "country"}}``
+- **$gt / $gte / $lt / $lte**: ``{"year": {"$gt": 2020}}`` -- comparisons
+- **$in**: ``{"genre": {"$in": ["rock", "pop"]}}`` -- match any in list
 
 Example:
     >>> from pyvecdb.filtering import matches_filter
@@ -121,8 +121,9 @@ def filter_records(
 
     Returns:
         A new list containing only records whose metadata matches all conditions.
-        Note: the records themselves are the live objects from the store, so
-        editing one here also edits it in the store.
+        The records are the same objects you passed in, not copies.
+        (``VectorStore.list_records`` already hands out copies, so editing
+        one of those never changes the store.)
 
     """
     return [r for r in records if matches_filter(r.metadata, filter_dict)]
