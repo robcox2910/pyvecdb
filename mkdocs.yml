@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - "Distance: How Far Apart Are Two Spots?": concepts/distance.md
   - "Metadata: Extra Info Like Toppings on Each Pizza Shop": concepts/metadata.md
   - Saving Safely -- Never Half a File: concepts/saving-safely.md
