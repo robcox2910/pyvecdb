@@ -307,3 +307,13 @@ of the next steps:
 
 Or install PyVecDB and compare its answers with yours:
 `pip install fromscratch-pyvecdb`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyVecDB docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyColDB](https://robcox2910.github.io/pycoldb/tutorial/): you'll build a gradebook where each student's card has its own subjects, with newest-wins grades, tombstones, expiring notes and compaction.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
