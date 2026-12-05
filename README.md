@@ -9,9 +9,9 @@ A vector database stores **vectors** (lists of numbers) and finds **similar** on
 ## Features
 
 - **Vector Operations** -- add, subtract, scale, normalize, dot product, magnitude
-- **Vector Store** -- CRUD operations for vector records with dimensionality checks
+- **Vector Store** -- insert, read, update and delete vector records, checking every vector has the right number of dimensions
 - **Distance Metrics** -- cosine similarity, Euclidean, Manhattan, dot product
-- **KNN Search** -- find the K most similar vectors to a query
+- **KNN (K-Nearest Neighbors) Search** -- find the K most similar vectors to a query
 - **Metadata Filtering** -- filter results by metadata (eq, ne, gt, gte, lt, lte, in)
 - **Batch Operations** -- insert and search multiple vectors at once
 - **Persistence** -- save/load to JSON files
@@ -48,6 +48,14 @@ results = knn_search(
 ```
 
 ## Installation
+
+PyVecDB needs Python 3.14 or newer.
+
+```bash
+pip install fromscratch-pyvecdb
+```
+
+To work on the code itself, clone it and install it with [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 ```bash
 git clone https://github.com/robcox2910/pyvecdb.git

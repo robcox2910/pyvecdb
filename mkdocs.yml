@@ -51,12 +51,12 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
+  - "Vectors: Coordinates on a Treasure Map": concepts/vectors.md
   - "Distance: How Far Apart Are Two Spots?": concepts/distance.md
+  - "Similarity: Finding Your Musical Twin": concepts/similarity.md
+  - "Search: Finding the 5 Closest Pizza Shops": concepts/search.md
   - "Metadata: Extra Info Like Toppings on Each Pizza Shop": concepts/metadata.md
   - Saving Safely -- Never Half a File: concepts/saving-safely.md
-  - "Search: Finding the 5 Closest Pizza Shops": concepts/search.md
-  - "Similarity: Finding Your Musical Twin": concepts/similarity.md
-  - "Vectors: Coordinates on a Treasure Map": concepts/vectors.md
   - Property Testing: property-testing.md
   # series-nav:start
   - The series:

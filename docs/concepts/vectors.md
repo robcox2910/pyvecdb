@@ -30,7 +30,7 @@ How far is the treasure from where you're standing? For `[3, 4]`, it's 5 -- the 
 
 ```python
 from pyvecdb import magnitude
-magnitude([3.0, 4.0])  # 5.0
+print(magnitude([3.0, 4.0]))  # 5.0
 ```
 
 ### Normalization (Unit Vector)
@@ -39,7 +39,7 @@ Normalization shrinks (or stretches) a vector so its length is exactly 1, while 
 
 ```python
 from pyvecdb import normalize
-normalize([3.0, 4.0])  # [0.6, 0.8]
+print(normalize([3.0, 4.0]))  # [0.6, 0.8]
 ```
 
 ### Addition and Subtraction
@@ -48,8 +48,8 @@ Adding vectors is like following two sets of directions one after another. Subtr
 
 ```python
 from pyvecdb import add, subtract
-add([1.0, 2.0], [3.0, 4.0])       # [4.0, 6.0]
-subtract([5.0, 3.0], [1.0, 1.0])  # [4.0, 2.0]
+print(add([1.0, 2.0], [3.0, 4.0]))       # [4.0, 6.0]
+print(subtract([5.0, 3.0], [1.0, 1.0]))  # [4.0, 2.0]
 ```
 
 ## Dimensions
@@ -57,6 +57,6 @@ subtract([5.0, 3.0], [1.0, 1.0])  # [4.0, 2.0]
 The number of values in a vector is its **dimensionality**:
 - 2D: `[x, y]` -- a point on a flat map
 - 3D: `[x, y, z]` -- a point in a room
-- 768D: A sentence encoded by an AI model!
+- 768D: A sentence turned into numbers by an AI model (some models use 768 numbers per sentence)
 
 In pyvecdb, all vectors in a store must have the same number of dimensions. You can't mix 2D and 3D vectors -- that would be like comparing a flat map to a 3D globe!

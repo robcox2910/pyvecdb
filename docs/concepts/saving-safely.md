@@ -1,5 +1,20 @@
 # Saving Safely -- Never Half a File
 
+PyVecDB keeps everything in memory, so it's gone when your program ends.
+To keep it, you save the store to a file in JSON (a plain-text format for
+storing data that you can open in any text editor), and load it back later:
+
+```python
+from pyvecdb import VectorStore, load_store, save_store
+
+store = VectorStore(dimensions=2)
+store.insert("pizza-palace", [3.0, 4.0], metadata={"rating": 5})
+
+save_store(store, "shops.json")
+again = load_store("shops.json")
+print(again.get("pizza-palace").vector)  # [3.0, 4.0]
+```
+
 The simple way to save -- wipe the file, then write it out again -- has a
 nasty problem: if the computer crashes halfway through, you're left with half
 a file, and your data is gone.
@@ -13,7 +28,8 @@ So saving works like a careful student copying out their homework:
 3. **Swap** the fresh sheet in for the old one in a single instant step.
 
 At every moment there's a complete file: the old one or the new one, never
-half of each. Real databases like SQLite and PostgreSQL use the same trick.
+half of each. Lots of programs save whole files this way; Redis, for
+example, writes its snapshot file to a temporary file and then swaps it in.
 The code lives in `atomic.py`.
 
 ## When a Save File Is Damaged

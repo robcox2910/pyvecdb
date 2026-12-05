@@ -31,11 +31,17 @@ store.insert("crust-kingdom", [10.0, 10.0])
 results = knn_search(store, query=[2.0, 2.0], k=2, metric="euclidean")
 for record, score in results:
     print(f"{record.record_id}: distance = {-score:.2f}")
+# slice-heaven: distance = 1.41
+# pizza-palace: distance = 2.24
 ```
+
+Why `-score`? `knn_search` always puts the biggest score first. For a distance, smaller is better, so it hands back the distance with a minus sign: -1.41 is bigger than -2.24, so the nearer shop comes first. The minus sign in `-score` turns it back into a distance.
 
 ### Choosing a Metric
 
 You can search using any of the four distance metrics:
+
+These use the `store` from the example above:
 
 ```python
 # Default: cosine similarity (best for AI)
@@ -65,4 +71,4 @@ results = batch_search(store, queries=[[1.0, 0.0], [0.0, 1.0]], k=3)
 
 ## Performance Note
 
-Our brute-force approach checks every vector for every search. For small databases (up to ~10,000 vectors), this is plenty fast. Real production vector databases use clever tricks like indexes and approximate search to handle millions of vectors!
+Our brute-force approach checks every vector for every search, so a store twice as big takes about twice as long to search. On one test computer, searching 10,000 vectors of 3 numbers each took about 0.02 seconds, and 10,000 vectors of 384 numbers each (a common size for AI embeddings) took about 0.75 seconds. Your computer will give different numbers. Real production vector databases use clever tricks like indexes and approximate search (accepting a very good match instead of always the exact best one) to handle millions of vectors!

@@ -12,7 +12,7 @@ This is the "as the crow flies" distance -- a straight line between two points. 
 
 ```python
 from pyvecdb import euclidean_distance
-euclidean_distance([0.0, 0.0], [3.0, 4.0])  # 5.0
+print(euclidean_distance([0.0, 0.0], [3.0, 4.0]))  # 5.0
 ```
 
 **When to use**: When you care about the actual magnitude of differences.
@@ -21,14 +21,16 @@ euclidean_distance([0.0, 0.0], [3.0, 4.0])  # 5.0
 
 Cosine similarity ignores how long the vectors are and only checks if they point the same direction. It returns a number from -1 to 1:
 - **1.0** = pointing the same way (identical taste!)
-- **0.0** = perpendicular (completely unrelated)
+- **0.0** = perpendicular, at right angles (completely unrelated)
 - **-1.0** = pointing opposite ways (opposite taste!)
 
 ```python
 from pyvecdb import cosine_similarity
-cosine_similarity([1.0, 0.0], [1.0, 0.0])  # 1.0 (same!)
-cosine_similarity([1.0, 0.0], [0.0, 1.0])  # 0.0 (unrelated)
+print(cosine_similarity([1.0, 0.0], [1.0, 0.0]))  # 1.0 (same!)
+print(cosine_similarity([1.0, 0.0], [0.0, 1.0]))  # 0.0 (unrelated)
 ```
+
+It can't work with a vector that is all zeros (it has no direction), so pyvecdb raises a `ValueError` for one.
 
 **When to use**: Most popular for AI embeddings. This is the default in pyvecdb!
 
@@ -38,7 +40,7 @@ Imagine walking through a city grid -- you can only go along streets, not diagon
 
 ```python
 from pyvecdb import manhattan_distance
-manhattan_distance([0.0, 0.0], [3.0, 4.0])  # 7.0 (3 + 4 blocks)
+print(manhattan_distance([0.0, 0.0], [3.0, 4.0]))  # 7.0 (3 + 4 blocks)
 ```
 
 **When to use**: When dimensions are independent (like different categories).
@@ -49,7 +51,7 @@ The dot product multiplies matching components and adds them up. Bigger numbers 
 
 ```python
 from pyvecdb import dot_product
-dot_product([1.0, 2.0, 3.0], [4.0, 5.0, 6.0])  # 32.0
+print(dot_product([1.0, 2.0, 3.0], [4.0, 5.0, 6.0]))  # 32.0 (1*4 + 2*5 + 3*6)
 ```
 
 **When to use**: When vector length matters (not just direction).
