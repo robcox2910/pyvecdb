@@ -1,6 +1,8 @@
-# pyvecdb
+# PyVecDB
 
-An educational vector database library built from scratch in Python. Part of the **PyLearn** platform for kids aged 12+.
+Build your own vector database in Python that stores lists of numbers and finds the most similar ones.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 ## What is a Vector Database?
 
@@ -11,7 +13,7 @@ A vector database stores **vectors** (lists of numbers) and finds **similar** on
 - **Vector Operations** -- add, subtract, scale, normalize, dot product, magnitude
 - **Vector Store** -- insert, read, update and delete vector records, checking every vector has the right number of dimensions
 - **Distance Metrics** -- cosine similarity, Euclidean, Manhattan, dot product
-- **KNN (K-Nearest Neighbors) Search** -- find the K most similar vectors to a query
+- **KNN (K-Nearest Neighbours) Search** -- find the K most similar vectors to a query
 - **Metadata Filtering** -- filter results by metadata (eq, ne, gt, gte, lt, lte, in)
 - **Batch Operations** -- insert and search multiple vectors at once
 - **Persistence** -- save/load to JSON files

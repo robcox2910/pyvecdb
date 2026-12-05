@@ -1,13 +1,18 @@
+---
+title: "Search: Finding the 5 Closest Pizza Shops"
+description: "K-nearest neighbours (KNN) search finds the k vectors closest to a query by checking every one, the brute-force way."
+---
+
 # Search: Finding the 5 Closest Pizza Shops
 
 ## The Pizza Shop Problem
 
 You're hungry and want pizza. There are 100 pizza shops in your city. You want to find the 5 closest ones to where you're standing.
 
-That's **K-Nearest Neighbors (KNN)** search!
+That's **K-Nearest Neighbours (KNN)** search!
 - **K** = how many results you want (5 pizza shops)
 - **Nearest** = closest by some distance measure
-- **Neighbors** = the other vectors in the database
+- **Neighbours** = the other vectors in the database
 
 ## How KNN Search Works
 
@@ -72,3 +77,7 @@ results = batch_search(store, queries=[[1.0, 0.0], [0.0, 1.0]], k=3)
 ## Performance Note
 
 Our brute-force approach checks every vector for every search, so a store twice as big takes about twice as long to search. On one test computer, searching 10,000 vectors of 3 numbers each took about 0.02 seconds, and 10,000 vectors of 384 numbers each (a common size for AI embeddings) took about 0.75 seconds. Your computer will give different numbers. Real production vector databases use clever tricks like indexes and approximate search (accepting a very good match instead of always the exact best one) to handle millions of vectors!
+
+## What's Next
+
+Next, narrow your search results with extra information: [Metadata: Extra Info Like Toppings on Each Pizza Shop](metadata.md).

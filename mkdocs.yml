@@ -57,7 +57,7 @@ nav:
   - "Search: Finding the 5 Closest Pizza Shops": concepts/search.md
   - "Metadata: Extra Info Like Toppings on Each Pizza Shop": concepts/metadata.md
   - Saving Safely -- Never Half a File: concepts/saving-safely.md
-  - Property Testing: property-testing.md
+  - Property Testing -- The Nearest Shop Really Is the Nearest: property-testing.md
   # series-nav:start
   - The series:
       - Series home: https://robcox2910.github.io/

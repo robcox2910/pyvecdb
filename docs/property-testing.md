@@ -1,3 +1,8 @@
+---
+title: "Property Testing -- The Nearest Shop Really Is the Nearest"
+description: "Property-based testing with Hypothesis: let the computer invent thousands of maps of pizza shops and check search always finds the nearest ones."
+---
+
 # Property Testing (The Nearest Shop Really Is the Nearest)
 
 ## The Pizza Scout
@@ -375,3 +380,7 @@ vector to *itself* always be, for `euclidean_distance` and
 about which floats make sense)? What's the `assert`? Run it and watch it
 pass. Then break `manhattan_distance` on purpose and watch the scout find
 it.
+
+## What's Next
+
+You've reached the end of PyVecDB. Go back to the [home page](index.md), or build your own in the [tutorial](tutorial.md) if you haven't yet.

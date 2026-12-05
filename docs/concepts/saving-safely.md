@@ -1,3 +1,8 @@
+---
+title: "Saving Safely -- Never Half a File"
+description: "Save a vector store to a JSON file in a way that never leaves half a file behind, and refuse damaged files when loading."
+---
+
 # Saving Safely -- Never Half a File
 
 PyVecDB keeps everything in memory, so it's gone when your program ends.
@@ -39,3 +44,7 @@ one of our save files at all, `load_store` raises a `PersistenceError`
 that names the file. It never quietly hands back an empty database -- that
 would be like a game starting a brand-new save and then overwriting your
 old one the next time you pressed "save".
+
+## What's Next
+
+Next, see how PyVecDB is tested with thousands of made-up maps: [Property Testing -- The Nearest Shop Really Is the Nearest](../property-testing.md).

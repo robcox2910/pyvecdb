@@ -1,6 +1,11 @@
+---
+title: "Metadata: Extra Info Like Toppings on Each Pizza Shop"
+description: "Metadata is the extra information stored with each vector, and filters use it to narrow search results."
+---
+
 # Metadata: Extra Info Like Toppings on Each Pizza Shop
 
-## What is Metadata?
+## What Is Metadata?
 
 Every vector record can carry extra information called **metadata**. It's like the details on a restaurant listing:
 
@@ -127,3 +132,7 @@ print(store.count)  # 0
 ```
 
 If you want to store several tags, join them into one string (`"rock,loud"`) or give each its own key (`"rock": True`).
+
+## What's Next
+
+Next, keep your store when the program ends: [Saving Safely -- Never Half a File](saving-safely.md).

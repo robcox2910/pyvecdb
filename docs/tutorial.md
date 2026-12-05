@@ -154,6 +154,7 @@ top `k`. Checking every single vector like this is called *brute-force*
 nearest-neighbour search, or k-nearest neighbours (KNN for short). Add
 this method to `VectorDatabase`:
 
+<!-- fmt:off -->
 ```python
     def search(self, query, k=3, metric="cosine"):
         """Find the k stored vectors closest to the query, best match first."""
@@ -165,6 +166,7 @@ this method to `VectorDatabase`:
             scored.sort(key=lambda pair: (pair[1], pair[0]))  # smallest distance first
         return scored[:k]
 ```
+<!-- fmt:on -->
 
 The two rulers sort in opposite directions. A high cosine similarity is
 good, so it sorts by `-pair[1]` to put the biggest first. A low distance
