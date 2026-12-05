@@ -1,6 +1,6 @@
 """Metadata filtering for vector search results.
 
-Imagine you're searching for the 5 most similar songs to your favorite,
+Imagine you're searching for the 5 most similar songs to your favourite,
 but you only want songs released after 2020. That's metadata filtering!
 
 The metadata is the "extra info" attached to each vector record -- things

@@ -17,7 +17,7 @@ the grown-up version of what you're about to write.
 
 Make a new file called `tiny_vectors.py` and build it up as you go.
 
-## Step 1: Describe each song with numbers
+## Step 1: Describe Each Song With Numbers
 
 A computer can't tell that two songs "feel the same", but it's very good
 at comparing numbers. So give every song a score from 0 to 1 on three
@@ -47,7 +47,7 @@ high up. Songs that feel alike end up as dots near each other. Look at
 they sit side by side. `rainy-day` is down in the corner, a long way
 from both.
 
-## Step 2: Measure how alike two songs are
+## Step 2: Measure How Alike Two Songs Are
 
 A very common way to compare vectors is *cosine similarity*. Imagine
 an arrow from the corner of the room to each song's dot. Cosine
@@ -91,7 +91,7 @@ The last one is worth a second look. `[6, 8]` is twice as long as
 `[3, 4]`, but it points exactly the same way, so cosine similarity calls
 them a perfect match.
 
-## Step 3: A second ruler, straight-line distance
+## Step 3: A Second Ruler, Straight-Line Distance
 
 Sometimes the size of the numbers matters too. *Euclidean distance* is
 the length of a straight line between two dots, "as the crow flies". It
@@ -121,7 +121,7 @@ Cosine similarity said `[3, 4]` and `[6, 8]` were identical, yet they're
 5 apart in a straight line. Neither ruler is wrong. They're answering
 different questions, and you'll see that matter in the final demo.
 
-## Step 4: Keep the vectors in a database
+## Step 4: Keep the Vectors in a Database
 
 Now for the database itself. It's a dictionary from each song's name to
 its vector. It also remembers how many dimensions every vector must
@@ -146,7 +146,7 @@ class VectorDatabase:
 `list(vector)` stores a copy, so changing your list later won't quietly
 change what's in the database.
 
-## Step 5: Find the k nearest songs
+## Step 5: Find the k Nearest Songs
 
 Last, the search. Give it a query vector and it scores every stored
 song against it, sorts them so the best match comes first, and keeps the
@@ -173,7 +173,7 @@ good, so it sorts by `-pair[1]` to put the biggest first. A low distance
 is good, so it sorts by `pair[1]` to put the smallest first. Ties are
 broken by name, so the order is always the same.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom. It loads the
 songs, searches for the ones most like a favourite song with each ruler,
@@ -281,7 +281,7 @@ Which ruler is right depends on what your numbers mean. Here, how lively
 a song is really matters, so distance gives the better
 answer.
 
-## Make it better
+## Make It Better
 
 Your database works, but real ones do a lot more. PyVecDB shows several
 of the next steps:

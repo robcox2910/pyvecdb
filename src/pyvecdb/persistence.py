@@ -50,7 +50,7 @@ def store_to_dict(
     """Convert a VectorStore to a plain dictionary.
 
     Args:
-        store: The vector store to serialize.
+        store: The vector store to serialise.
 
     Returns:
         A dictionary with 'dimensions' and 'records' keys.
