@@ -106,8 +106,24 @@ results = knn_search(
 
 ## Metadata Types
 
-Metadata values should be:
+Each metadata key must be text, and each value must be one of these:
+
 - **Strings**: `"rock"`, `"Imagine Dragons"`
 - **Integers**: `2017`, `168`
 - **Floats**: `4.5`, `0.95`
 - **Booleans**: `True`, `False`
+
+The store checks this when the data goes in, in `insert`, `update` and `batch_insert`. Anything else, such as a list, a dict or `None`, is refused straight away with an `InvalidMetadataError`, and nothing is stored. Catching it at the door means a bad value can't break a filter or a save later on.
+
+```python
+from pyvecdb import InvalidMetadataError, VectorStore
+
+store = VectorStore(dimensions=3)
+try:
+    store.insert("song-7", [0.1, 0.2, 0.3], metadata={"tags": ["rock", "loud"]})
+except InvalidMetadataError as error:
+    print(error)  # Metadata value for 'tags' must be str, int, float or bool, got list
+print(store.count)  # 0
+```
+
+If you want to store several tags, join them into one string (`"rock,loud"`) or give each its own key (`"rock": True`).

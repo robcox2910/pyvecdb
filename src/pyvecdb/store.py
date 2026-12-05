@@ -27,6 +27,7 @@ Example:
 from pyvecdb.errors import (
     DimensionMismatchError,
     DuplicateIDError,
+    InvalidMetadataError,
     RecordNotFoundError,
 )
 from pyvecdb.record import VectorRecord
@@ -43,6 +44,34 @@ def _copy(record: VectorRecord) -> VectorRecord:
         vector=list(record.vector),
         metadata=dict(record.metadata),
     )
+
+
+# The only types a metadata value may have. bool is listed for readers:
+# Python counts True and False as ints anyway.
+METADATA_VALUE_TYPES = (str, int, float, bool)
+
+
+def _check_metadata(metadata: object) -> None:
+    """Raise InvalidMetadataError unless *metadata* maps text keys to allowed values.
+
+    Allowed values are text, whole numbers, decimals and True/False
+    (see ``METADATA_VALUE_TYPES``). Checking when data goes in means a
+    bad value is caught straight away, with a clear message, instead of
+    breaking a filter or a save later on.
+    """
+    if not isinstance(metadata, dict):
+        msg = f"Metadata must be a dict, got {type(metadata).__name__}"
+        raise InvalidMetadataError(msg)
+    for key, value in metadata.items():  # pyright: ignore[reportUnknownVariableType]
+        if not isinstance(key, str):
+            msg = f"Metadata key {key!r} must be text (str), got {type(key).__name__}"  # pyright: ignore[reportUnknownArgumentType]
+            raise InvalidMetadataError(msg)
+        if not isinstance(value, METADATA_VALUE_TYPES):
+            msg = (
+                f"Metadata value for {key!r} must be str, int, float or bool, "
+                f"got {type(value).__name__}"  # pyright: ignore[reportUnknownArgumentType]
+            )
+            raise InvalidMetadataError(msg)
 
 
 class VectorStore:
@@ -100,7 +129,8 @@ class VectorStore:
         Args:
             record_id: A unique identifier for this record.
             vector: The vector (list of floats) to store.
-            metadata: Optional key-value pairs of extra information.
+            metadata: Optional key-value pairs of extra information. Keys
+                are text; values are str, int, float or bool.
 
         Returns:
             A copy of the newly created VectorRecord.
@@ -108,12 +138,16 @@ class VectorStore:
         Raises:
             DuplicateIDError: If a record with this ID already exists.
             DimensionMismatchError: If the vector has the wrong number of dimensions.
+            InvalidMetadataError: If a metadata key isn't text, or a value
+                isn't a str, int, float or bool.
 
         """
         if record_id in self._records:
             msg = f"Record with ID '{record_id}' already exists"
             raise DuplicateIDError(msg)
         self._check_dimensions(vector)
+        if metadata is not None:
+            _check_metadata(metadata)
         record = VectorRecord(
             record_id=record_id,
             vector=list(vector),
@@ -160,6 +194,11 @@ class VectorStore:
         Raises:
             RecordNotFoundError: If no record with this ID exists.
             DimensionMismatchError: If the new vector has wrong dimensions.
+            InvalidMetadataError: If the new metadata has a key that isn't
+                text or a value that isn't a str, int, float or bool.
+
+        Everything is checked before anything changes, so a refused update
+        leaves the record exactly as it was.
 
         """
         if record_id not in self._records:
@@ -168,6 +207,9 @@ class VectorStore:
         record = self._records[record_id]
         if vector is not None:
             self._check_dimensions(vector)
+        if metadata is not None:
+            _check_metadata(metadata)
+        if vector is not None:
             record.vector = list(vector)
         if metadata is not None:
             record.metadata = dict(metadata)
@@ -232,16 +274,19 @@ class VectorStore:
         Raises:
             DuplicateIDError: If any ID already exists or is duplicated in the batch.
             DimensionMismatchError: If any vector has wrong dimensions.
+            InvalidMetadataError: If any record's metadata isn't allowed.
 
         """
         # Validate the whole batch first so a bad record never leaves a half-done insert.
         seen_ids: set[str] = set()
-        for record_id, vector, _metadata in records:
+        for record_id, vector, metadata in records:
             if record_id in self._records or record_id in seen_ids:
                 msg = f"Record with ID '{record_id}' already exists"
                 raise DuplicateIDError(msg)
             seen_ids.add(record_id)
             self._check_dimensions(vector)
+            if metadata is not None:
+                _check_metadata(metadata)
 
         # Everything checks out -- now it is safe to insert.
         results: list[VectorRecord] = []

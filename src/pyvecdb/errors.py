@@ -52,6 +52,18 @@ class EmptyVectorError(VecDBError):
     """
 
 
+class InvalidMetadataError(VecDBError):
+    """Raise when metadata holds something the store can't keep.
+
+    Metadata is like the label on a folder: a few words, numbers or
+    yes/no ticks. Each key must be text, and each value must be text
+    (``str``), a whole number (``int``), a decimal (``float``) or
+    True/False (``bool``). Anything else -- a list, a dict, ``None`` --
+    is turned away when it goes in, rather than causing trouble later
+    when you filter or save.
+    """
+
+
 class PersistenceError(VecDBError):
     """Raise when a saved store can't be read back from disk.
 
