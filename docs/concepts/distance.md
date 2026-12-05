@@ -1,3 +1,8 @@
+---
+title: "Distance: How Far Apart Are Two Spots?"
+description: "Four ways to measure how far apart two vectors are: Euclidean distance, cosine similarity, Manhattan distance and the dot product."
+---
+
 # Distance: How Far Apart Are Two Spots?
 
 ## The Big Idea
@@ -66,3 +71,7 @@ print(dot_product([1.0, 2.0, 3.0], [4.0, 5.0, 6.0]))  # 32.0 (1*4 + 2*5 + 3*6)
 | Dot Product | When magnitude matters | -infinity to infinity |
 
 For most AI applications, **cosine similarity** is the go-to choice!
+
+## What's Next
+
+Next, turn distance into a score for how alike two things are: [Similarity: Finding Your Musical Twin](similarity.md).

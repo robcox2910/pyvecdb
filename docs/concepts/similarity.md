@@ -1,6 +1,11 @@
+---
+title: "Similarity: Finding Your Musical Twin"
+description: "Similarity is the opposite of distance: the closer two vectors are, the more alike the things they describe."
+---
+
 # Similarity: Finding Your Musical Twin
 
-## What is Similarity?
+## What Is Similarity?
 
 **Similarity** is the opposite of distance. If two vectors are very close together (low distance), they are very similar (high similarity). If they're far apart, they're not similar at all.
 
@@ -8,9 +13,9 @@ Think of it like finding your "musical twin" -- the person in your school whose 
 
 ## How It Works
 
-### Step 1: Rate Your Favorites
+### Step 1: Rate Your Favourites
 
-Imagine everyone rates their favorite music on three scales:
+Imagine everyone rates their favourite music on three scales:
 
 | Person | Energy | Happiness | Danceability |
 |--------|--------|-----------|--------------|
@@ -39,10 +44,14 @@ Your top matches: Alice > Carol > Bob
 
 In pyvecdb, the search function always returns results sorted with the "best match first" -- whether that means highest similarity or lowest distance.
 
-## Why Cosine Similarity is King
+## Why Cosine Similarity Is King
 
 For AI embeddings, cosine similarity is the most popular metric because:
 
 1. **Scale-invariant**: A review with 5 sentences and one with 50 sentences can still be compared fairly
 2. **Bounded**: Always between -1 and 1, easy to interpret
-3. **Fast**: Simple math, even for high-dimensional vectors
+3. **Fast**: Simple maths, even for high-dimensional vectors
+
+## What's Next
+
+Next, use similarity to find the best matches in a whole store: [Search: Finding the 5 Closest Pizza Shops](search.md).

@@ -1,6 +1,11 @@
+---
+title: "Vectors: Coordinates on a Treasure Map"
+description: "A vector is a list of numbers, like coordinates on a treasure map. Learn magnitude, normalisation, adding and subtracting vectors, and dimensions."
+---
+
 # Vectors: Coordinates on a Treasure Map
 
-## What is a Vector?
+## What Is a Vector?
 
 A **vector** is just a list of numbers. That's it!
 
@@ -33,9 +38,9 @@ from pyvecdb import magnitude
 print(magnitude([3.0, 4.0]))  # 5.0
 ```
 
-### Normalization (Unit Vector)
+### Normalisation (Unit Vector)
 
-Normalization shrinks (or stretches) a vector so its length is exactly 1, while keeping the same direction. Like saying "I'm heading northeast" without saying how far.
+Normalisation shrinks (or stretches) a vector so its length is exactly 1, while keeping the same direction. Like saying "I'm heading northeast" without saying how far.
 
 ```python
 from pyvecdb import normalize
@@ -60,3 +65,7 @@ The number of values in a vector is its **dimensionality**:
 - 768D: A sentence turned into numbers by an AI model (some models use 768 numbers per sentence)
 
 In pyvecdb, all vectors in a store must have the same number of dimensions. You can't mix 2D and 3D vectors -- that would be like comparing a flat map to a 3D globe!
+
+## What's Next
+
+Next, measure how far apart two vectors are: [Distance: How Far Apart Are Two Spots?](distance.md).
