@@ -63,3 +63,10 @@ pip install fromscratch-pyvecdb
 ```
 
 Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pyvecdb).
+
+## Build one yourself
+
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a working vector
+database in about 70 lines of plain Python, using songs scored on
+energy, happiness and danceability.
