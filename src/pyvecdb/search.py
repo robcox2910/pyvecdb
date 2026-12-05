@@ -1,4 +1,4 @@
-"""K-Nearest Neighbors (KNN) search for finding similar vectors.
+"""K-Nearest Neighbours (KNN) search for finding similar vectors.
 
 Imagine you're standing in a huge room full of people, and you want to find
 the 5 people standing closest to you. That's KNN search! Instead of people,
@@ -85,7 +85,7 @@ def knn_search(
 
     Args:
         store: The vector store to search.
-        query: The query vector to find neighbors for.
+        query: The query vector to find neighbours for.
         k: How many results to return (default 5).
         metric: Distance metric -- 'cosine', 'euclidean', 'dot', or 'manhattan'.
         metadata_filter: Optional filter to narrow results by metadata.
@@ -96,7 +96,7 @@ def knn_search(
     Raises:
         EmptyStoreError: If the store has no records.
         DimensionMismatchError: If the query has wrong dimensions.
-        ValueError: If the metric is not recognized or k < 1.
+        ValueError: If the metric is not recognised or k < 1.
 
     """
     if store.count == 0:

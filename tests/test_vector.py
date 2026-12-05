@@ -129,16 +129,16 @@ class TestMagnitude:
 
 
 class TestNormalize:
-    """Tests for vector normalization."""
+    """Tests for vector normalisation."""
 
     def test_normalize_basic(self) -> None:
-        """Normalize a vector to unit length."""
+        """Normalise a vector to unit length."""
         result = normalize([COMPONENT_THREE, COMPONENT_FOUR])
         assert len(result) == 2  # noqa: PLR2004
         assert magnitude(result) == pytest.approx(COMPONENT_ONE, abs=TOLERANCE)
 
     def test_normalize_preserves_direction(self) -> None:
-        """Normalized vector points in the same direction."""
+        """Normalised vector points in the same direction."""
         original = [COMPONENT_THREE, COMPONENT_FOUR]
         result = normalize(original)
         ratio = original[0] / result[0]
@@ -155,7 +155,7 @@ class TestNormalize:
             normalize([])
 
     def test_normalize_already_unit(self) -> None:
-        """Normalizing a unit vector returns a unit vector."""
+        """Normalising a unit vector returns a unit vector."""
         unit = [COMPONENT_ONE / math.sqrt(SCALE_FACTOR), COMPONENT_ONE / math.sqrt(SCALE_FACTOR)]
         result = normalize(unit)
         assert magnitude(result) == pytest.approx(COMPONENT_ONE, abs=TOLERANCE)

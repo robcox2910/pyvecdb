@@ -55,7 +55,7 @@ class VectorRecord:
         return len(self.vector)
 
     def to_dict(self) -> dict[str, str | list[float] | dict[str, str | int | float | bool]]:
-        """Convert this record to a plain dictionary for serialization.
+        """Convert this record to a plain dictionary for serialisation.
 
         Returns:
             A dictionary with 'record_id', 'vector', and 'metadata' keys.

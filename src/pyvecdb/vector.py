@@ -5,13 +5,13 @@ If you have a 2D map, each spot is described by two numbers (x, y).
 In a vector database, we might use hundreds of numbers to describe
 something complex like a song, a picture, or a sentence.
 
-This module provides basic math operations on vectors:
+This module provides basic maths operations on vectors:
 
 - **Add** two vectors together (combine directions)
 - **Subtract** one vector from another (find the difference)
 - **Scale** a vector by a number (make it bigger or smaller)
 - **Magnitude** -- how long the vector is (distance from the origin)
-- **Normalize** -- shrink or stretch to length 1 (keep direction, standard size)
+- **Normalise** -- shrink or stretch to length 1 (keep direction, standard size)
 - **Dot product** -- a special multiplication that tells how similar two vectors are
 
 Example:
@@ -159,10 +159,10 @@ def normalize(v: list[float]) -> list[float]:
     """Scale a vector to have length 1 (unit vector).
 
     Like keeping the direction on a compass but ignoring how far you walked.
-    This is called L2 normalization and is essential for cosine similarity.
+    This is called L2 normalisation and is essential for cosine similarity.
 
     Args:
-        v: The vector to normalize.
+        v: The vector to normalise.
 
     Returns:
         A new unit vector pointing in the same direction.
