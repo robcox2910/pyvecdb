@@ -5,7 +5,9 @@ import pytest
 from pyvecdb.errors import (
     DimensionMismatchError,
     DuplicateIDError,
+    InvalidMetadataError,
     RecordNotFoundError,
+    VecDBError,
 )
 from pyvecdb.store import VectorStore
 
@@ -322,3 +324,63 @@ class TestCopies:
         vector[0] = 99.0
         metadata["genre"] = "pop"
         self._assert_unchanged(store)
+
+
+class TestMetadataTypes:
+    """Metadata values must be str, int, float or bool, checked when they go in."""
+
+    def test_allowed_types_are_accepted(self) -> None:
+        """Text, whole numbers, decimals and True/False are all fine."""
+        store = VectorStore(dimensions=DIMS_TWO)
+        metadata: dict[str, str | int | float | bool] = {
+            "title": "Thunder",
+            "year": 2017,
+            "rating": 4.5,
+            "explicit": False,
+        }
+        assert store.insert("a", VEC_A, metadata).metadata == metadata
+
+    @pytest.mark.parametrize(
+        "bad_value",
+        [None, [1, 2], {"nested": "dict"}, (1, 2), b"bytes", object()],
+        ids=["None", "list", "dict", "tuple", "bytes", "object"],
+    )
+    def test_insert_refuses_other_value_types(self, bad_value: object) -> None:
+        """Any other value type is refused at insert, and nothing is stored."""
+        store = VectorStore(dimensions=DIMS_TWO)
+        with pytest.raises(InvalidMetadataError, match="genre"):
+            store.insert("a", VEC_A, {"genre": bad_value})  # pyright: ignore[reportArgumentType]
+        assert store.count == EXPECTED_COUNT_ZERO
+
+    def test_insert_refuses_a_non_text_key(self) -> None:
+        """Metadata keys must be text."""
+        store = VectorStore(dimensions=DIMS_TWO)
+        with pytest.raises(InvalidMetadataError, match="key"):
+            store.insert("a", VEC_A, {1: "one"})  # pyright: ignore[reportArgumentType]
+        assert store.count == EXPECTED_COUNT_ZERO
+
+    def test_error_is_a_vecdb_error(self) -> None:
+        """The new error belongs to the project's error family."""
+        assert issubclass(InvalidMetadataError, VecDBError)
+
+    def test_update_refuses_bad_metadata_and_keeps_the_old(self) -> None:
+        """A bad update changes nothing, not even the vector."""
+        store = VectorStore(dimensions=DIMS_TWO)
+        store.insert("a", VEC_A, {"genre": "rock"})
+        with pytest.raises(InvalidMetadataError):
+            store.update("a", vector=VEC_B, metadata={"genre": ["rock"]})  # pyright: ignore[reportArgumentType]
+        record = store.get("a")
+        assert record.metadata == {"genre": "rock"}
+        assert record.vector == VEC_A
+
+    def test_batch_insert_refuses_bad_metadata_all_or_nothing(self) -> None:
+        """One bad record in a batch means nothing is inserted."""
+        store = VectorStore(dimensions=DIMS_TWO)
+        with pytest.raises(InvalidMetadataError):
+            store.batch_insert(
+                [
+                    ("a", VEC_A, {"genre": "rock"}),
+                    ("b", VEC_B, {"genre": None}),  # pyright: ignore[reportArgumentType]
+                ]
+            )
+        assert store.count == EXPECTED_COUNT_ZERO
